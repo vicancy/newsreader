@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Read Buddy</title>
+    <link rel="stylesheet" href="sidebar.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="title">Read Buddy</div>
+      <div class="actions">
+        <button id="btnCopy" class="btn">Copy</button>
+        <button id="btnToggleInput" class="btn">Show input</button>
+        <button id="btnOpenOptions" class="btn">Options</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="tabs" role="tablist">
+        <button id="tabExplain" class="tab active" role="tab" aria-selected="true">Explain</button>
+        <button id="tabSaved" class="tab" role="tab" aria-selected="false">Saved words</button>
+      </div>
+
+      <div id="paneExplain">
+        <section id="inputCard" class="card collapsed">
+          <div class="label">Selected text</div>
+          <textarea id="text" rows="6" placeholder="Select text on a page, then right-click → Read Buddy…"></textarea>
+          <div class="row">
+            <button id="btnExplain" class="primary">Explain</button>
+            <span id="status" class="muted"></span>
+          </div>
+        </section>
+
+        <div id="progress" class="progress hidden"><div class="bar"></div></div>
+        <section class="result-block">
+          <div id="translateSection" class="section hidden">
+            <div class="section-title">Translate</div>
+            <div id="translationText" class="section-body result"></div>
+          </div>
+
+          <div id="vocabSection" class="section hidden">
+            <div class="section-title">Words and phrases</div>
+            <div id="vocabInline" class="vocab-inline"></div>
+          </div>
+
+          <div id="grammarSection" class="section hidden">
+            <div class="section-title">Syntax</div>
+            <div id="grammarInline" class="context-inline"></div>
+          </div>
+
+          <div id="diveSection" class="section hidden">
+            <div class="section-title">Deep dive</div>
+            <div id="diveInline" class="context-inline"></div>
+          </div>
+          <div id="result" class="result"></div>
+        </section>
+      </div>
+
+      <div id="paneSaved" class="collapsed" aria-live="polite">
+        <section class="card">
+          <div class="label">Saved words</div>
+          <div id="savedReview" class="saved-review"></div>
+          <div id="savedEmpty" class="muted">No saved items yet.</div>
+        </section>
+      </div>
+    </main>
+
+    <script src="../src/shared/markdown.js"></script>
+    <script src="sidebar.js"></script>
+  </body>
+</html>

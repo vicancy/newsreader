@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.zip
+*.tar.gz
+*.tgz
+*.7z
+node_modules/
+.env
+.env.*

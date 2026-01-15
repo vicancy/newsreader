@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Read Buddy — Options</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Read Buddy — Options</h1>
+
+      <section class="card">
+        <h2>1) Import TOML (non-sensitive, synced)</h2>
+        <p class="muted">Paste your Codex-style TOML. We store derived settings in <code>chrome.storage.sync</code>.</p>
+        <textarea id="toml" rows="10" spellcheck="false" placeholder='model = "..."
+model_provider = "azure"
+
+[model_providers.azure]
+base_url = "https://.../openai/v1"
+wire_api = "responses"'></textarea>
+        <div class="row">
+          <button id="btnParse" class="secondary">Parse</button>
+          <button id="btnSave" class="primary">Save</button>
+          <button id="btnReset" class="secondary">Reset</button>
+        </div>
+        <pre id="parsed" class="preview" aria-label="parsed config preview"></pre>
+      </section>
+
+      <section class="card">
+        <h2>2) API Key (sensitive, per-machine)</h2>
+        <p class="muted">
+          Extensions cannot read your OS environment variables. If your TOML has <code>env_key</code>, treat it as a label only.
+          Paste the actual key here.
+        </p>
+
+        <label class="label">Azure OpenAI API Key</label>
+        <input id="apiKey" type="password" autocomplete="off" placeholder="Paste API key" />
+
+        <div class="row">
+          <label class="checkbox">
+            <input id="rememberKey" type="checkbox" checked />
+            Remember key on this machine
+          </label>
+          <button id="btnSaveKey" class="primary">Save API key</button>
+          <button id="btnClearKey" class="danger">Clear stored key</button>
+        </div>
+
+        <div id="keyStatus" class="muted"></div>
+      </section>
+
+      <section class="card">
+        <h2>3) How to use</h2>
+        <ol>
+          <li>On any page, select an English sentence (or a paragraph).</li>
+          <li>Click the small “Explain” button near your selection.</li>
+          <li>Read Chinese translation + explanation + grammar + vocab.</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>4) Saved words</h2>
+        <p class="muted">Items you saved from the side panel. Adjust familiarity with stars.</p>
+        <div class="saved-table" id="savedList"></div>
+        <div class="muted" id="savedEmpty">No saved items yet.</div>
+      </section>
+
+      <footer class="muted">
+        v0.1 — config syncs; key is per machine.
+      </footer>
+    </main>
+
+    <script src="../src/shared/toml_lite.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

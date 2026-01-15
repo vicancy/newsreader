@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Read Buddy",
+  "version": "0.1.0",
+  "description": "Selection-based Chinese translation + explanation + vocab + grammar for English news.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": ["storage", "contextMenus", "sidePanel"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "side_panel": {
+    "default_path": "sidebar/sidebar.html"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "Read Buddy"
+  }
+}
